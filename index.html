@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TripWise</title>
+
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <main class="app">
+        <button id="theme" type="button" class="btn">Toggle theme</button>
+        <h1>TripWise</h1>
+
+        <p class="subtitle">
+            Check the weather, convert money and plan each day of your trip.
+        </p>
+
+        <form id="search-form" class="search-form" novalidate>
+            <label for="city-input">Enter city name</label>
+
+            <div class="search-row">
+                <input id="city-input" type="text" placeholder="For example, Bengaluru" required />
+
+                <button id="search-button" type="submit">
+                    Search
+                </button>
+            </div>
+        </form>
+        <div id="results" class="list"></div>
+
+        <p id="status" class="status" role="status"></p>
+
+        <section id="weather-section" class="weather-section" hidden>
+            <div class="location-header">
+                <div>
+                    <p class="label">Weather in</p>
+                    <h2 id="location-name"></h2>
+                </div>
+
+                <span id="current-icon" class="weather-icon"></span>
+            </div>
+
+            <p id="place-info"></p>
+            <button id="refresh" type="button" class="btn">Refresh weather</button>
+
+            <div class="current-weather-card">
+                <p id="current-temperature" class="temperature"></p>
+                <p id="current-condition" class="condition"></p>
+
+                <div class="weather-details">
+                    <div class="detail-box">
+                        <span>Feels like</span>
+                        <strong id="feels-like"></strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Humidity</span>
+                        <strong id="humidity"></strong>
+                    </div>
+
+                    <div class="detail-box">
+                        <span>Wind</span>
+                        <strong id="wind-speed"></strong>
+                    </div>
+                    <div class="detail-box"><span>Rain chance</span><strong id="rain"></strong></div>
+                    <div class="detail-box"><span>Sunrise</span><strong id="sunrise"></strong></div>
+                    <div class="detail-box"><span>Sunset</span><strong id="sunset"></strong></div>
+                </div>
+            </div>
+
+            <h3>Seven-Day Forecast</h3>
+
+            <div id="forecast-grid" class="forecast-grid"></div>
+
+            <p class="attribution">
+                Weather data provided by Open-Meteo.
+            </p>
+        </section>
+    
+        <section class="panel">
+            <h3>Currency converter</h3>
+            <form id="fx-form" class="grid" novalidate>
+                <label>Amount <input name="amount" type="number" step="any"></label>
+                <label>From <select name="from"><option selected>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>AUD</option><option>SGD</option><option>CHF</option><option>CAD</option></select></label>
+                <label>To <select name="to"><option>INR</option><option>USD</option><option selected>EUR</option><option>GBP</option><option>JPY</option><option>AUD</option><option>SGD</option><option>CHF</option><option>CAD</option></select></label>
+                <button class="btn">Convert</button>
+            </form>
+            <p id="fx-result" role="status">Enter an amount to convert.</p>
+        </section>
+
+        <section class="panel">
+            <h3>Budget (INR)</h3>
+            <label>Total trip budget <input id="budget" type="number" min="0"></label>
+            <div id="budget-stats"></div>
+        </section>
+
+        <section class="panel">
+            <h3>Itinerary</h3>
+            <div class="grid">
+                <label>Date <input id="f-date" type="date"></label>
+                <label>Category <select id="f-cat"><option value="">All</option><option>Sightseeing</option><option>Food</option><option>Shopping</option><option>Adventure</option><option>Transport</option><option>Hotel</option><option>Other</option></select></label>
+                <button id="add" type="button" class="btn">Add activity</button>
+            </div>
+            <p id="count"></p>
+            <div id="activities" class="list"></div>
+        </section>
+
+        <dialog id="modal">
+            <form id="act-form" class="list" novalidate>
+                <input type="hidden" name="uid">
+                <label>Title <input name="title"></label>
+                <label>Date <input name="date" type="date"></label>
+                <label>Start <input name="start" type="time"></label>
+                <label>End <input name="end" type="time"></label>
+                <label>Location <input name="location"></label>
+                <label>Category <select name="category"><option>Sightseeing</option><option>Food</option><option>Shopping</option><option>Adventure</option><option>Transport</option><option>Hotel</option><option>Other</option></select></label>
+                <label>Estimated cost (INR) <input name="cost" type="number" value="0"></label>
+                <label>Notes <textarea name="notes"></textarea></label>
+                <p id="form-error" class="error" role="alert"></p>
+                <button class="btn">Save activity</button>
+                <button id="cancel" type="button" class="btn">Cancel</button>
+            </form>
+        </dialog>
+    </main>
+</body>
+
+</html>
